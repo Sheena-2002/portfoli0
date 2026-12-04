@@ -61,7 +61,7 @@
                         </mask>
                         <g mask="url(#mask0)">
                             <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
-                            <image class="home__blob-img" x="50" y="60" href="assets/img/perfil.png"/>
+                            <image class="home__blob-img" x="50" y="60" href="assets/img/sheena-maroon.png"/>
                         </g>
                     </svg>
                 </div>
@@ -234,34 +234,103 @@
                 <h2 class="section-title">Projects</h2>
                 <div class="projects__container bd-grid">
                     <div class="project-card">
-                        <h3>Analog IC Design</h3>
-                        <p>Fully Differential Op-Amp, IBM 180nm CMOS Aug–Dec 2025</p>
-                        <p>Designed telescopic op-amp with integrated CMFB; achieved >60 dB DC gain, 120 MHz GBW, ≥60° phase margin; performed electrical characterization and performance benchmarking across PVT corners via Monte Carlo mismatch analysis and postlayout PEX.</p>
+                        <h3>Ring vs. LC VCO Design and Phase Noise Analysis</h3>
+                        <p>Designed a 3-stage differential ring VCO covering 1.5–3.5 GHz with OTA replica biasing and compared it with a cross-coupled LC VCO reaching 3.45 GHz.</p>
+                        <div class="project-highlights">
+                            <span>1.5–3.5 GHz Ring VCO</span>
+                            <span>-107.5 dBc/Hz @ 1 MHz</span>
+                            <span>186.7 dBc/Hz FoM</span>
+                        </div>
                     </div>
                     <div class="project-card">
-                        <h3>RF / Mixed-Signal</h3>
-                        <p>Inductor-less Quadrature Receiver, 2.4 GHz (ECEN 665) Jan 2026–Present</p>
-                        <p>Implemented full 2.4 GHz RX chain (LNTA + passive mixer + TIA); met all specs: >40 dB gain, <3 dB NF, IIP3 > −5 dBm, IIP2 > 30 dBm, <20 mW power; applied gm/ID methodology on IBM 180nm.</p>
+                        <h3>Transistor-Level PFD and Charge Pump for a 100 MHz PLL</h3>
+                        <p>Modeled four phase-detector topologies in MATLAB/Simulink and identified the PFD as the topology that accurately indicates frequency-error sign.</p>
+                        <div class="project-highlights">
+                            <span>90 nm CMOS</span>
+                            <span>100 MHz PFD</span>
+                            <span>≥100 ps Pulse Width</span>
+                        </div>
                     </div>
                     <div class="project-card">
-                        <h3>Data Converters</h3>
-                        <p>SAR ADC Design, 250 MHz 8 ENOB (ECEN 607) Jan 2026–Present</p>
-                        <p>Designed SAR ADC (comparator, bootstrapped switches, cap DAC) at transistor level; 250 MHz BW, 8 ENOB, FoM >170 dB; performance benchmarking verified post-layout across corners in Cadence Spectre.</p>
+                        <h3>RTL-to-GDSII Flow: Cruise Control FSM</h3>
+                        <p>Executed a complete RTL-to-GDSII flow for a cruise-control FSM using GPDK 45 nm standard cells.</p>
+                        <div class="project-highlights">
+                            <span>303 Cells</span>
+                            <span>3.79 ns Setup Slack</span>
+                            <span>0 DRC Violations</span>
+                        </div>
                     </div>
                     <div class="project-card">
-                        <h3>RF IC Design</h3>
-                        <p>CMOS LNA Design for Zigbee RF Transceiver Jan–May 2026</p>
-                        <p>Designed and simulated a 1.9 GHz CMOS cascode LNA for Zigbee front-end in Cadence Spectre using realistic on-chip inductors; characterized I/O matching networks for optimal power transfer to on-chip and off-chip loads (50Ω).</p>
+                        <h3>Two-Stage Op-Amp with Miller Compensation and RHP Zero Cancellation</h3>
+                        <p>Designed a single-ended telescopic op-amp using 1.8 V NFETs and PFETs with Miller compensation and passive/transistor-based RHP zero cancellation.</p>
+                        <div class="project-highlights">
+                            <span>&gt;40 dB DC Gain</span>
+                            <span>&gt;2 MHz GBW</span>
+                            <span>&gt;45° Phase Margin</span>
+                        </div>
                     </div>
                     <div class="project-card">
-                        <h3>HW Verification</h3>
-                        <p>Functional Verification of HTAX (HyperTransport Crossbar) Aug–Dec 2025</p>
-                        <p>Developed UVM-based automated test framework in SystemVerilog/Cadence Xcelium; constrained-random validation scripts identified a latent RTL bug; achieved 100% functional coverage and ≥95% block/expression coverage via vManager regressions.</p>
+                        <h3>Folded-Cascode-Class AB Op-Amp with Monticelli Biasing</h3>
+                        <p>Designed a two-stage op-amp using 5.5 V MOSFETs with a folded-cascode input stage and Monticelli-biased Class AB output stage.</p>
+                        <div class="project-highlights">
+                            <span>&gt;60 dB Gain</span>
+                            <span>&gt;10 MHz GBW</span>
+                            <span>&lt;1 mW Quiescent</span>
+                        </div>
                     </div>
                     <div class="project-card">
-                        <h3>Computer Arch.</h3>
-                        <p>L3 Cache & Memory Controller Policy Evaluation (PACIPV & EAF) Aug–Dec 2025</p>
-                        <p>Benchmarked DDR-interfacing L3 cache/memory controller policies vs. LRU/SRRIP using ZSim (C++) on PARSEC/SPEC CPU2006 (8-core, 16 MB LLC); built Python automation scripts to run simulations, parse logs, and generate IPC/MPKI performance benchmarking reports.</p>
+                        <h3>1.9 GHz CMOS RF Front-End</h3>
+                        <p>Designed, integrated, and simulated a 1.9 GHz CMOS receiver front-end containing a differential cascode LNA, Gilbert-cell mixer, and LC VCO in Cadence.</p>
+                        <div class="project-highlights">
+                            <span>1.9 GHz RF</span>
+                            <span>LNA + Mixer + VCO</span>
+                            <span>Cascaded IIP3/NF</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>CMOS Bandgap Reference Circuits</h3>
+                        <p>Designed and compared CMOS/BJT bandgap references with first-order temperature compensation and startup circuitry in Cadence.</p>
+                        <div class="project-highlights">
+                            <span>-40°C to +85°C</span>
+                            <span>3 V to 4.2 V</span>
+                            <span>PSRR + Monte Carlo</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>2.4 GHz Current-Mode Quadrature RF Receiver</h3>
+                        <p>Designed an inductor-less, direct-conversion quadrature receiver front-end for BLE and body-area-network applications in 180 nm CMOS.</p>
+                        <div class="project-highlights">
+                            <span>2.4 GHz</span>
+                            <span>4.39 dB NF</span>
+                            <span>-18.49 dB S11</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>High-Speed 8-bit Time-Interleaved Asynchronous SAR ADC</h3>
+                        <p>Designed an 8-way time-interleaved SAR ADC in IBM 180 nm CMOS for 500 MS/s sampling and 250 MHz bandwidth.</p>
+                        <div class="project-highlights">
+                            <span>500 MS/s</span>
+                            <span>6.94-bit ENOB</span>
+                            <span>148.49 dB FoM</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>Fully Differential Telescopic Cascode Op-Amp with CMFB</h3>
+                        <p>Designed a fully differential 1.8 V telescopic cascode op-amp with integrated common-mode feedback in IBM 180 nm CMOS.</p>
+                        <div class="project-highlights">
+                            <span>&gt;60 dB DC Gain</span>
+                            <span>120 MHz GBW</span>
+                            <span>&lt;3 mW Power</span>
+                        </div>
+                    </div>
+                    <div class="project-card">
+                        <h3>10 Gb/s Limiting Amplifier</h3>
+                        <p>Designed and analyzed a 10 Gb/s limiting amplifier for greater than 50 dB small-signal gain and at least 10 GHz bandwidth.</p>
+                        <div class="project-highlights">
+                            <span>10 Gb/s</span>
+                            <span>&gt;50 dB Gain</span>
+                            <span>&gt;10 GHz Bandwidth</span>
+                        </div>
                     </div>
                 </div>
             </section>
