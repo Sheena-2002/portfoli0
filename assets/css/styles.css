@@ -75,6 +75,35 @@ body.circuit-bg::after{
   z-index: -1;
 }
 
+body.circuit-bg .cursor-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body.circuit-bg > .home,
+body.circuit-bg > .l-main,
+body.circuit-bg > .footer {
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.circuit-bg .cursor-particles {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.circuit-bg .cursor-particles {
+    display: none;
+  }
+}
+
 h1, h2, p {
   margin: 0;
 }

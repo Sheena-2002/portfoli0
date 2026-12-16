@@ -21,6 +21,196 @@ function linkAction(){
 }
 navLink.forEach(n => n.addEventListener('click', linkAction))
 
+/*===== INDEX PAGE CURSOR PARTICLE SPHERE =====*/
+const cursorParticles = document.querySelector('.cursor-particles')
+
+if (cursorParticles) {
+    const context = cursorParticles.getContext('2d')
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const colors = ['#4285f4', '#34a853', '#fbbc04', '#ff6d01', '#ea4335', '#a142f4']
+    const ringParticleCount = 340
+    const particles = Array.from({ length: 520 }, (_, index) => {
+        const isRing = index < ringParticleCount
+        const angle = index * 2.399963229728653
+        const radial = isRing
+            ? 0.88 + Math.random() * 0.08
+            : Math.sqrt(Math.random()) * 0.82
+        const x = Math.cos(angle) * radial
+        const y = Math.sin(angle) * radial
+        const z = (index % 2 === 0 ? 1 : -1) * Math.sqrt(1 - radial * radial)
+        const colorPosition = (Math.atan2(y, x) + Math.PI) / (Math.PI * 2)
+
+        return {
+            x,
+            y,
+            z,
+            isRing,
+            radius: (isRing ? 1 : 0.75) + Math.random() * 0.85,
+            phase: Math.sin(angle * 0.4) * 0.3,
+            color: colors[Math.floor(colorPosition * colors.length)]
+        }
+    })
+    let animationFrame = 0
+    let pixelRatio = 1
+    let targetX = window.innerWidth / 2
+    let targetY = window.innerHeight / 2
+    let centerX = targetX
+    let centerY = targetY
+    let targetOpacity = 0
+    let opacity = 0
+    let hasPointer = false
+    let pointerEnergy = 0
+    let cursorDirectionX = 0
+    let cursorDirectionY = 0
+    let lastPointerX = null
+    let lastPointerY = null
+    let lastFrameTime = 0
+
+    const resizeCanvas = () => {
+        pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+        cursorParticles.width = Math.ceil(window.innerWidth * pixelRatio)
+        cursorParticles.height = Math.ceil(window.innerHeight * pixelRatio)
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+    }
+
+    const clearSphere = () => {
+        targetOpacity = 0
+        opacity = 0
+        hasPointer = false
+        pointerEnergy = 0
+        cursorDirectionX = 0
+        cursorDirectionY = 0
+        lastPointerX = null
+        lastPointerY = null
+        lastFrameTime = 0
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight)
+        if (animationFrame) {
+            window.cancelAnimationFrame(animationFrame)
+            animationFrame = 0
+        }
+    }
+
+    const updatePreferences = () => {
+        if (!finePointer.matches || reducedMotion.matches) {
+            clearSphere()
+        }
+    }
+
+    const drawSphere = timestamp => {
+        animationFrame = 0
+        const frameScale = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 16.67, 2) : 1
+        lastFrameTime = timestamp
+        pointerEnergy *= Math.pow(0.965, frameScale)
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight)
+        centerX += (targetX - centerX) * 0.05
+        centerY += (targetY - centerY) * 0.05
+        opacity += (targetOpacity - opacity) * 0.09
+
+        const sphereRadius = Math.min(Math.max(window.innerWidth, window.innerHeight) * 0.56, 560)
+        const pulse = 1 + Math.sin(timestamp * 0.0012) * 0.025
+        const floatX = Math.sin(timestamp * 0.00052) * 18
+        const floatY = Math.cos(timestamp * 0.00043) * 24
+
+        for (let index = 0; index < particles.length; index++) {
+            const particle = particles[index]
+            const radialDistance = Math.hypot(particle.x, particle.y)
+            const wavePhase = timestamp * 0.0045 - radialDistance * 18 + particle.phase
+            const wave = Math.sin(wavePhase)
+            const directionPosition = particle.x * cursorDirectionX + particle.y * cursorDirectionY
+            const crossPosition = particle.x * cursorDirectionY - particle.y * cursorDirectionX
+            const directionalPhase = wavePhase + directionPosition * 8
+            const ringMotion = particle.isRing ? 0.4 : 1
+            const backAndForth = Math.sin(directionalPhase) * (6 + pointerEnergy * 42) * ringMotion
+            const sideSway = Math.cos(wavePhase * 0.8 + crossPosition * 6) *
+                pointerEnergy * 16 * ringMotion
+            const swell = wave * (particle.isRing ? 4 + pointerEnergy * 16 : 8 + pointerEnergy * 34)
+            const depth = Math.max(-1, Math.min(1, particle.z + wave * 0.12))
+            const depthScale = 0.78 + (depth + 1) * 0.18
+            const radius = sphereRadius * pulse * depthScale + swell
+            const breathing = Math.sin(wavePhase + timestamp * 0.0015)
+            const sizePulse = 1 + breathing * (0.16 + pointerEnergy * 0.42)
+            const x = centerX + floatX + particle.x * radius +
+                cursorDirectionX * backAndForth - cursorDirectionY * sideSway
+            const y = centerY + floatY + particle.y * radius +
+                cursorDirectionY * backAndForth + cursorDirectionX * sideSway +
+                wave * pointerEnergy * 12
+
+            context.globalAlpha = opacity * (0.32 + (depth + 1) * 0.32) *
+                (particle.isRing ? 1 : 0.72)
+            context.fillStyle = particle.color
+            context.beginPath()
+            context.arc(x, y, particle.radius * depthScale * sizePulse, 0, Math.PI * 2)
+            context.fill()
+        }
+
+        context.globalAlpha = 1
+        if (targetOpacity > 0 || opacity > 0.01) {
+            animationFrame = window.requestAnimationFrame(drawSphere)
+        } else {
+            lastFrameTime = 0
+        }
+    }
+
+    const startAnimation = () => {
+        if (!animationFrame) {
+            animationFrame = window.requestAnimationFrame(drawSphere)
+        }
+    }
+
+    resizeCanvas()
+    window.addEventListener('resize', resizeCanvas)
+
+    if (finePointer.addEventListener) {
+        finePointer.addEventListener('change', updatePreferences)
+        reducedMotion.addEventListener('change', updatePreferences)
+    } else {
+        finePointer.addListener(updatePreferences)
+        reducedMotion.addListener(updatePreferences)
+    }
+
+    window.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || !finePointer.matches || reducedMotion.matches) {
+            if (event.pointerType === 'touch') {
+                clearSphere()
+            }
+            updatePreferences()
+            return
+        }
+
+        if (!hasPointer) {
+            centerX = event.clientX
+            centerY = event.clientY
+            hasPointer = true
+        }
+
+        targetX = event.clientX
+        targetY = event.clientY
+        targetOpacity = 1
+        if (lastPointerX !== null && lastPointerY !== null) {
+            const movementX = event.clientX - lastPointerX
+            const movementY = event.clientY - lastPointerY
+            const movement = Math.hypot(movementX, movementY)
+            if (movement > 0) {
+                cursorDirectionX += (movementX / movement - cursorDirectionX) * 0.45
+                cursorDirectionY += (movementY / movement - cursorDirectionY) * 0.45
+                pointerEnergy = Math.min(1, pointerEnergy + movement / 45)
+            }
+        }
+        lastPointerX = event.clientX
+        lastPointerY = event.clientY
+        startAnimation()
+    })
+
+    document.addEventListener('pointerout', event => {
+        if (!event.relatedTarget) {
+            targetOpacity = 0
+            startAnimation()
+        }
+    })
+    window.addEventListener('blur', clearSphere)
+}
+
 /*===== POINTER-RESPONSIVE DOT MATRIX =====*/
 const dotMatrixNames = document.querySelectorAll('.home__title-color')
 
