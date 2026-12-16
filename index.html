@@ -14,7 +14,7 @@
 
         <title>Sheena S | Analog IC Design Portfolio</title>
     </head>
-    <body class="circuit-bg">
+    <body class="circuit-bg" data-daily-views-endpoint="https://portfolio-daily-views.shescareer.workers.dev/api/daily-views">
         <canvas class="cursor-particles" aria-hidden="true"></canvas>
         <!--===== HEADER =====-->
         <header class="l-header">
@@ -400,6 +400,11 @@
                 <a href="#" class="footer__icon"><i class='bx bxl-twitter' ></i></a>
             </div>
             <p class="footer__copy">&#169; </p>
+            <p class="footer__views" id="daily-views">
+                <i class='bx bx-show footer__views-icon' aria-hidden="true"></i>
+                <span id="daily-view-count" aria-live="polite">—</span>
+                <span>views today (UTC)</span>
+            </p>
         </footer>
           <!--===== SCROLL REVEAL =====-->
         <script src="https://unpkg.com/scrollreveal"></script>

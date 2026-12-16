@@ -211,6 +211,31 @@ if (cursorParticles) {
     window.addEventListener('blur', clearSphere)
 }
 
+/*===== DAILY PAGE VIEWS =====*/
+const dailyViews = document.getElementById('daily-views')
+const dailyViewCount = document.getElementById('daily-view-count')
+const dailyViewsEndpoint = document.body.dataset.dailyViewsEndpoint
+
+if (dailyViews && dailyViewCount && dailyViewsEndpoint) {
+    fetch(dailyViewsEndpoint, { method: 'POST', cache: 'no-store' })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Daily view counter returned HTTP ${response.status}`)
+            }
+            return response.json()
+        })
+        .then(result => {
+            if (!Number.isSafeInteger(result.views) || result.views < 0) {
+                throw new Error('Daily view counter returned an invalid count')
+            }
+            dailyViewCount.textContent = result.views.toLocaleString()
+        })
+        .catch(error => {
+            console.error('Unable to load daily page views:', error)
+            dailyViewCount.textContent = 'Unavailable'
+        })
+}
+
 /*===== POINTER-RESPONSIVE DOT MATRIX =====*/
 const dotMatrixNames = document.querySelectorAll('.home__title-color')
 

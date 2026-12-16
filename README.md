@@ -22,3 +22,11 @@ portfolio-main/
 ├── index.html
 └── README.md
 
+## Daily page views
+
+The footer displays a site-wide count of page loads for the current UTC day. The static portfolio calls a Cloudflare Worker backed by a Durable Object, so no private API key is exposed in the browser.
+
+The deployed endpoint is `https://portfolio-daily-views.shescareer.workers.dev/api/daily-views`. Its allowed origin is `https://sheena-2002.github.io`; include any additional development origins in `daily-view-counter/wrangler.jsonc` if needed.
+
+To redeploy, sign in with `npx wrangler login` and run `npx wrangler deploy` from `daily-view-counter/`. The counter increments once per page load and uses UTC dates. The footer shows a dash until the endpoint is configured and an unavailable message if the request fails.
+

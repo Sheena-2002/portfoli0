@@ -605,6 +605,19 @@ img {
 .footer__copy {
   font-size: var(--smaller-font-size);
 }
+.footer__views {
+  margin-top: var(--mb-2);
+  font-size: var(--smaller-font-size);
+  font-weight: 400;
+}
+.footer__views-icon {
+  margin-right: 0.2rem;
+  font-size: 1rem;
+  vertical-align: -0.12em;
+}
+#daily-view-count {
+  font-weight: var(--font-semi);
+}
 
 /* ===== MEDIA QUERIES=====*/
 @media screen and (max-width: 320px) {

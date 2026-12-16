@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio-daily-views",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "DAILY_VIEW_COUNTER",
+        "class_name": "DailyViewCounter"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["DailyViewCounter"]
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://sheena-2002.github.io,http://localhost:5500"
+  }
+}
