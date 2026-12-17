@@ -29,8 +29,8 @@ if (cursorParticles) {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)')
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     const colors = ['#4285f4', '#34a853', '#fbbc04', '#ff6d01', '#ea4335', '#a142f4']
-    const ringParticleCount = 340
-    const particles = Array.from({ length: 520 }, (_, index) => {
+    const ringParticleCount = 5200
+    const particles = Array.from({ length: 8000 }, (_, index) => {
         const isRing = index < ringParticleCount
         const angle = index * 2.399963229728653
         const radial = isRing
@@ -101,11 +101,13 @@ if (cursorParticles) {
         animationFrame = 0
         const frameScale = lastFrameTime ? Math.min((timestamp - lastFrameTime) / 16.67, 2) : 1
         lastFrameTime = timestamp
-        pointerEnergy *= Math.pow(0.965, frameScale)
+        pointerEnergy *= Math.pow(0.982, frameScale)
         context.clearRect(0, 0, window.innerWidth, window.innerHeight)
-        centerX += (targetX - centerX) * 0.05
-        centerY += (targetY - centerY) * 0.05
-        opacity += (targetOpacity - opacity) * 0.09
+        const pointerFollow = 1 - Math.pow(0.96, frameScale)
+        const opacityFollow = 1 - Math.pow(0.94, frameScale)
+        centerX += (targetX - centerX) * pointerFollow
+        centerY += (targetY - centerY) * pointerFollow
+        opacity += (targetOpacity - opacity) * opacityFollow
 
         const sphereRadius = Math.min(Math.max(window.innerWidth, window.innerHeight) * 0.56, 560)
         const pulse = 1 + Math.sin(timestamp * 0.0012) * 0.025
@@ -192,9 +194,9 @@ if (cursorParticles) {
             const movementY = event.clientY - lastPointerY
             const movement = Math.hypot(movementX, movementY)
             if (movement > 0) {
-                cursorDirectionX += (movementX / movement - cursorDirectionX) * 0.45
-                cursorDirectionY += (movementY / movement - cursorDirectionY) * 0.45
-                pointerEnergy = Math.min(1, pointerEnergy + movement / 45)
+                cursorDirectionX += (movementX / movement - cursorDirectionX) * 0.2
+                cursorDirectionY += (movementY / movement - cursorDirectionY) * 0.2
+                pointerEnergy = Math.min(1, pointerEnergy + Math.min(movement / 100, 0.18))
             }
         }
         lastPointerX = event.clientX
